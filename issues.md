@@ -185,7 +185,11 @@ Confirm that both of these paths exist in the prefix:
 ```
 If they are present, rerun Lutris with debug logging (`lutris -d`) and confirm the installer actually ran the intended x64 BYOND installer. A non-zero installer exit such as 50944 followed by `regsvr32: Failed to load DLL '...\BYOND\bin\byondstub.dll'` Is normal behavior for the byond installer.
 
-The confirmed working fix was to install and select a Wine build with WoW64 support in Lutris, such as the vanilla builds from [Kron4ek/Wine-Builds](https://github.com/Kron4ek/Wine-Builds/releases), rather than relying on the problematic Debian/Lutris Wine package. Lutris's manually installed runners can be placed under `~/.local/share/lutris/runners/wine/` (or `~/.var/app/net.lutris.Lutris/data/lutris/runners/wine/` for Flatpak Lutris), then selected before reinstalling with the x64 script. The same fix can also be attempted through [ProtonUp-Qt](https://davidotek.github.io/protonup-qt/).
+The confirmed working fix was to install and select a Wine build with WoW64 support in Lutris, such as the vanilla builds from [Kron4ek/Wine-Builds](https://github.com/Kron4ek/Wine-Builds/releases), rather than relying on the problematic Debian/Lutris Wine package. 
+
+Lutris's manually installed runners can be placed under `~/.local/share/lutris/runners/wine/` (or `~/.var/app/net.lutris.Lutris/data/lutris/runners/wine/` for Flatpak Lutris), then selected before reinstalling with the x64 script. 
+
+The same fix can also be attempted through a gui wine manager like [ProtonUp-Qt](https://davidotek.github.io/protonup-qt/).
 
 <img width="800" alt="Selecting a manually installed Wine runner in Lutris" src="https://github.com/user-attachments/assets/10f385ec-e04f-476f-b5f6-633b8c8783d2" />
 <img width="800" alt="Lutris runner selection for the Wine build" src="https://github.com/user-attachments/assets/fb8d4cde-ab35-431f-9003-13c463c6cbd0" />
