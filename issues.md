@@ -197,6 +197,9 @@ Lutris's manually installed runners can be placed under `~/.local/share/lutris/r
 <img width="800" alt="Selecting a manually installed Wine runner in Lutris" src="https://github.com/user-attachments/assets/10f385ec-e04f-476f-b5f6-633b8c8783d2" />
 <img width="800" alt="Lutris runner selection for the Wine build" src="https://github.com/user-attachments/assets/fb8d4cde-ab35-431f-9003-13c463c6cbd0" />
 
+> [!NOTE]
+> you can ignore 10.8 wine if newer versions work better for you.
+
 After changing the Wine runner, fully close Lutris and rerun the x64 installer. The issue was resolved for the reporter after installing and selecting a Wine build with WoW64 support.
 
 ## The Script just fails when installing byond/VCrun!!! 
