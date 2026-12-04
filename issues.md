@@ -154,7 +154,7 @@ It is kinda a bug with wine where the BYOND pager dose not open by default. Luck
 
 ## BYOND crashes immediately with an Unhandled page fault/non-zero exit code
 This was reported on Debian and the x64 installer script
-The installer completes, but launching `byond.exe` crashes without opening a window. The log can contain:
+The installer completes, but launching `byond` crashes without opening a window. The log can contain:
 
 ```
 wine: Unhandled page fault on read access to 000000FB at address 7BD5FE8D
@@ -168,28 +168,31 @@ First, disable GameMode/Feral GameMode for BYOND, since it does not currently pl
 <img width="800" alt="Lutris Wine configuration screenshot 1" src="https://github.com/user-attachments/assets/9777c4d4-fd31-4c49-bbd2-0d997973594c" />
 <img width="800" alt="Lutris Wine configuration screenshot 2" src="https://github.com/user-attachments/assets/29bc4c59-001e-4549-93b8-d1540a60b37d" />
 
-If it still crashes, check Lutris debug output for warnings about `/usr/bin/wine` or `/usr/bin/wineserver`:
-
-```
-warning: Unknown file arch of /usr/bin/wineserver.
-warning: Unknown file arch of /usr/bin/wine.
-warning: WoW64 type could not be detected.
-```
-These warnings suggest Lutris may have selected a Wine package or runner without usable WoW64 support. Debian packages some Wine components separately, and in the reported case the system-provided Wine64 package was not detected correctly. Pointing Lutris at the 64-bit Wine executable alone did not fix the problem.
-
 Confirm that both of these paths exist in the prefix:
 
 ```
 <prefix>/drive_c/Program Files (x86)/BYOND/bin/byond.exe
 <prefix>/drive_c/Program Files (x86)/Microsoft/EdgeWebView/Application
 ```
-If they are present, rerun Lutris with debug logging (`lutris -d`) and confirm the installer actually ran the intended x64 BYOND installer. A non-zero installer exit such as 50944 followed by `regsvr32: Failed to load DLL '...\BYOND\bin\byondstub.dll'` Is normal behavior for the byond installer.
+
+If it still crashes, close down lutris comepletely and check Lutris debug output (``lutris -d``) and run the installer again, look for warnings related to wineserver such as:
+
+
+```
+warning: Unknown file arch of /usr/bin/wineserver.
+warning: Unknown file arch of /usr/bin/wine.
+warning: WoW64 type could not be detected.
+```
+> [!NOTE]
+> A non-zero installer exit such as 50944 followed by `regsvr32: Failed to load DLL '...\BYOND\bin\byondstub.dll'` is normal behavior for the BYOND installer.
+
+These warnings suggest Lutris may have selected a Wine package or runner without usable WoW64 support. Debian packages some Wine components separately, and in the reported case the system-provided Wine64 package was not detected correctly. Pointing Lutris at the 64-bit Wine executable alone did not fix the problem.
 
 The confirmed working fix was to install and select a Wine build with WoW64 support in Lutris, such as the vanilla builds from [Kron4ek/Wine-Builds](https://github.com/Kron4ek/Wine-Builds/releases), rather than relying on the problematic Debian/Lutris Wine package. 
 
 Lutris's manually installed runners can be placed under `~/.local/share/lutris/runners/wine/` (or `~/.var/app/net.lutris.Lutris/data/lutris/runners/wine/` for Flatpak Lutris), then selected before reinstalling with the x64 script. 
-
-The same fix can also be attempted through a gui wine manager like [ProtonUp-Qt](https://davidotek.github.io/protonup-qt/).
+> [!NOTE]
+> The same fix can also be attempted through a gui wine manager like [ProtonUp-Qt](https://davidotek.github.io/protonup-qt/).
 
 <img width="800" alt="Selecting a manually installed Wine runner in Lutris" src="https://github.com/user-attachments/assets/10f385ec-e04f-476f-b5f6-633b8c8783d2" />
 <img width="800" alt="Lutris runner selection for the Wine build" src="https://github.com/user-attachments/assets/fb8d4cde-ab35-431f-9003-13c463c6cbd0" />
