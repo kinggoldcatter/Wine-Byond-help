@@ -2,7 +2,7 @@ description: Byond 516 build with the Microsoft Edge Webview2 replacment for IE1
 game_slug: byond
 gogslug: ''
 humblestoreid: ''
-installer_slug: byond-v5161667
+installer_slug: byond-v5161687
 name: BYOND
 notes: "Requires Wine 10.5+ (may fail first time if Lutris had to install wine version).\
   \ Servers made for versions before 515 don't work well if at all. This does allow\
@@ -15,7 +15,7 @@ notes: "Requires Wine 10.5+ (may fail first time if Lutris had to install wine v
 runner: wine
 script:
   files:
-  - installer: https://www.byond.com/download/build/516/516.1667_byond.exe
+  - installer: https://www.byond.com/download/build/516/516.1687_byond.exe
   - webview2:
         url: https://go.microsoft.com/fwlink/?linkid=2124701
         filename: MicrosoftEdgeWebView2RuntimeInstallerX64.exe
@@ -139,7 +139,7 @@ script:
       name: wineexec
       prefix: $GAMEDIR
 
-slug: byond-v5161667
+slug: byond-v5161687
 steamid: null
-version: v516.1667
+version: v516.1687
 year: 2003
