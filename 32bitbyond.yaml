@@ -126,6 +126,7 @@ script:
       prefix: $GAMEDIR
   - task:
       arch: win32
+      name: set_regedit
       description: disable MicrosoftEdgeUpdate pt1 (set from 2 auto to 4 disabled)
       path: HKEY_LOCAL_MACHINE\System\ControlSet001\Services\edgeupdate
       key: Start
@@ -133,6 +134,7 @@ script:
       type: REG_DWORD
   - task:
       arch: win32
+      name: set_regedit
       description: disable MicrosoftEdgeUpdate pt2 (set from 3 manual to 4 disabled)
       path: HKEY_LOCAL_MACHINE\System\ControlSet001\Services\edgeupdatem
       key: Start
