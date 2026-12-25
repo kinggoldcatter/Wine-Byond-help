@@ -32,9 +32,9 @@ script:
   game:
     exe: $GAMEDIR/drive_c/Program Files (x86)/BYOND/bin/byond.exe
     prefix: $GAMEDIR
-    
+
   installer:
-  
+
   - task:
       description: Creating prefix (may fail if Wine was just installed) you do NOT
         need mono
@@ -73,12 +73,12 @@ script:
      description: Installing rich fonts with Winetricks
      name: winetricks
      prefix: $GAMEDIR
-      
+
   - extract:
       description: Extracting Small Fonts
       file: smolfont
       dst: $GAMEDIR/drive_c/windows/Fonts/
-      
+
   - merge:
       description: Installing space-handler.sh into the prefix for byond links
       src: spacehandler
@@ -90,7 +90,7 @@ script:
       command: '"$GAMEDIR/space-handler.sh" --register'
 
   - task:
-      description: Adding Small Fonts to Registry 
+      description: Adding Small Fonts to Registry
       key: Small Fonts (VGA res)
       name: set_regedit
       path: HKEY_LOCAL_MACHINE\Software\Microsoft\Windows NT\CurrentVersion\Fonts
@@ -117,6 +117,18 @@ script:
       description: Terminating MicrosoftEdgeUpdate.exe...
       name: winekill
       prefix: $GAMEDIR
+  - task:
+      description: disable MicrosoftEdgeUpdate pt1 (set from 2 auto to 4 disabled)
+      path: HKEY_LOCAL_MACHINE\System\ControlSet001\Services\edgeupdate
+      key: Start
+      value: '00000004'
+      type: REG_DWORD
+  - task:
+      description: disable MicrosoftEdgeUpdate pt2 (set from 3 manual to 4 disabled)
+      path: HKEY_LOCAL_MACHINE\System\ControlSet001\Services\edgeupdatem
+      key: Start
+      value: '00000004'
+      type: REG_DWORD
   - task:
       description: Setting Webview to use GPU accel and limit renderer proc to 4 (Wine Work-Around)
       key: '*'
