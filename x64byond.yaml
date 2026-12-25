@@ -119,12 +119,14 @@ script:
       prefix: $GAMEDIR
   - task:
       description: disable MicrosoftEdgeUpdate pt1 (set from 2 auto to 4 disabled)
+      name: set_regedit
       path: HKEY_LOCAL_MACHINE\System\ControlSet001\Services\edgeupdate
       key: Start
       value: '00000004'
       type: REG_DWORD
   - task:
       description: disable MicrosoftEdgeUpdate pt2 (set from 3 manual to 4 disabled)
+      name: set_regedit
       path: HKEY_LOCAL_MACHINE\System\ControlSet001\Services\edgeupdatem
       key: Start
       value: '00000004'
