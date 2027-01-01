@@ -142,12 +142,14 @@ script:
       type: REG_DWORD
   - task:
       description: Disabling MicrosoftEdgeUpdate pt3 (set AutoUpdate Polling to 0)
+      arch: win32
       name: set_regedit
       path: HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\EdgeUpdate
       key: AutoUpdateCheckPeriodMinutes
       value: '0'
       type: REG_DWORD
   - task:
+      arch: win32
       description: Disabling MicrosoftEdgeUpdate pt4 (set hard limit to disable)
       name: set_regedit
       path: HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\EdgeUpdate
